@@ -1,0 +1,108 @@
+{
+  "projectType": "saas",
+  "projectName": "SecureScan",
+  "projectDescription": "Web-based security code analysis platform orchestrating multiple open-source scanning tools with OWASP 2025 mapping",
+  "theme": "aspen",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/scanning",
+              "features/dashboard",
+              "features/reports",
+              "features/history",
+              "features/authentication"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/docker",
+              "configuration/environment",
+              "configuration/security"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/scanning-pipeline",
+              "architecture/scoring-system",
+              "architecture/database-schema"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/overview",
+              "api/scan-jobs",
+              "api/vulnerabilities"
+            ]
+          },
+          {
+            "group": "Services",
+            "pages": [
+              "api/orchestrator",
+              "api/semgrep",
+              "api/composer-audit",
+              "api/npm-audit"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/setup",
+              "development/testing",
+              "development/contributing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Automated security scanning from GitHub repository URLs",
+    "Multi-tool analysis (Semgrep SAST, npm audit, Composer audit)",
+    "OWASP Top 10 2025 vulnerability mapping",
+    "Interactive dashboard with severity filtering",
+    "Security score calculation (0-100)",
+    "PDF and JSON report exports",
+    "User authentication with scan history",
+    "Docker-based deployment"
+  ],
+  "publicApiSurface": [
+    "POST /api/scan_jobs - Submit new scan",
+    "GET /api/scan_jobs/{id} - Get scan results",
+    "GET /api/scan_jobs - List user scan history",
+    "GET /api/vulnerabilities/{id} - Get vulnerability details",
+    "AuditOrchestratorService::audit() - Main scanning orchestrator",
+    "SemgrepAuditService::run() - SAST analysis",
+    "ComposerAuditService::run() - PHP dependency audit",
+    "NpmAuditService::run() - Node.js dependency audit"
+  ]
+}
